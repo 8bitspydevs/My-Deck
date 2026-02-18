@@ -1,18 +1,46 @@
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 :root {
-  --bg-color: #1a1a1a;
+  --bg-color: #0d0d0d;
+  --container-bg: #1a1a1a;
   --card-bg: #e0e0e0;
   --card-back: #ff4d4d;
   --accent: #ff0055;
   --select-color: #ffaa00;
   --text-color: #00ffcc;
   --shadow-color: rgba(0, 0, 0, 0.5);
+  --header-border: #333;
+  --area-border: #333;
+  --area-bg: rgba(0, 0, 0, 0.2);
+  --btn-bg: #000;
+  --btn-text: #fff;
+  --btn-border: #fff;
+  --modal-bg: #111;
+  --modal-shadow: #ff0055;
+}
+
+body.light-mode {
+  --bg-color: #f0f0f0;
+  --container-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-back: #ff4d4d;
+  --accent: #d4004c;
+  --select-color: #cc8800;
+  --text-color: #008066;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --header-border: #ccc;
+  --area-border: #bbb;
+  --area-bg: rgba(255, 255, 255, 0.5);
+  --btn-bg: #fff;
+  --btn-text: #000;
+  --btn-border: #000;
+  --modal-bg: #fff;
+  --modal-shadow: #d4004c;
 }
 
 body {
   margin: 0;
-  background-color: #0d0d0d;
+  background-color: var(--bg-color);
   font-family: 'VT323', monospace;
   color: var(--text-color);
   overflow: hidden;
@@ -21,6 +49,7 @@ body {
   justify-content: center;
   align-items: center;
   user-select: none;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 body::after {
@@ -64,13 +93,13 @@ body::after {
   justify-content: center;
   align-items: center;
   padding: 10px 0;
-  border-bottom: 2px solid #333;
+  border-bottom: 2px solid var(--header-border);
 }
 
 h1 {
   font-size: 2.5rem;
   margin: 0;
-  text-shadow: 2px 2px 0px #ff0055, -1px -1px 0 #00ffff;
+  text-shadow: 2px 2px 0px var(--accent), -1px -1px 0 #00ffff;
   letter-spacing: 3px;
 }
 
@@ -118,11 +147,11 @@ h1 {
 }
 
 .area-container {
-  border: 2px dashed #333;
+  border: 2px dashed var(--area-border);
   border-radius: 10px;
   position: relative;
   transition: background 0.2s;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--area-bg);
 }
 
 /* Hand Dynamic Sizing & Grid Layout */
@@ -173,14 +202,14 @@ h1 {
 }
 
 button {
-  background: #000;
-  color: #fff;
-  border: 2px solid #fff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 2px solid var(--btn-border);
   padding: 8px 15px;
   font-family: 'VT323', monospace;
   font-size: 1.2rem;
   cursor: pointer;
-  box-shadow: 3px 3px 0px #ff0055;
+  box-shadow: 3px 3px 0px var(--accent);
   transition: all 0.1s;
   text-transform: uppercase;
 }
@@ -436,21 +465,21 @@ button:disabled {
 }
 
 #modal-content {
-  background: #111;
-  border: 2px solid #ff0055;
+  background: var(--modal-bg);
+  border: 2px solid var(--accent);
   padding: 20px;
   width: 80%;
   height: 80%;
   position: relative;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 20px #ff0055;
+  box-shadow: 0 0 20px var(--modal-shadow);
 }
 
 #modal-title {
-  margin-top: 0;
+  margin: 0;
   text-align: center;
-  color: #fff;
+  color: var(--text-color);
 }
 
 #close-modal {
@@ -478,4 +507,35 @@ button:disabled {
 .modal-card {
   transform: none !important;
   margin: 0 !important;
+}
+/* Theme Toggle Button */
+#theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  background: var(--btn-bg);
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  font-size: 1.2rem;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+#theme-toggle:active {
+  transform: scale(0.95);
+  box-shadow: 2px 2px 0 var(--shadow-color);
 }

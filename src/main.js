@@ -3,6 +3,8 @@ import { createDeck, shuffleDeck, drawCard } from './card-utils.js'
 
 // Setup app structure with Inverted Layout
 document.querySelector('#app').innerHTML = `
+  <button id="theme-toggle" title="Toggle Theme">🌙</button>
+
   <div id="game-container">
     <div class="header-row">
       <h1>My Deck</h1>
@@ -62,12 +64,22 @@ const modalOverlay = document.querySelector('#modal-overlay');
 const modalTitle = document.querySelector('#modal-title');
 const modalGrid = document.querySelector('#modal-grid');
 const closeModalBtn = document.querySelector('#close-modal');
+const themeToggleBtn = document.querySelector('#theme-toggle');
 
 // Initialization
 function init() {
   deck = createDeck();
   deck = shuffleDeck(deck);
+  initTheme();
   render();
+
+  // Theme Toggle
+  themeToggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    const isLight = document.body.classList.contains('light-mode');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    themeToggleBtn.innerText = isLight ? '☀️' : '🌙';
+  });
 
   // Event Listeners
   shuffleBtn.addEventListener('click', () => {
@@ -299,6 +311,17 @@ function renderModalGrid(cardList) {
 
     modalGrid.appendChild(cardEl);
   });
+}
+
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    themeToggleBtn.innerText = '☀️';
+  } else {
+    document.body.classList.remove('light-mode');
+    themeToggleBtn.innerText = '🌙';
+  }
 }
 
 init();
